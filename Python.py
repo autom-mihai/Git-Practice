@@ -1,4 +1,4 @@
-"""
+
 name = "Mihai"
 print(f"Hello, {name}! Python works.")
 
@@ -275,7 +275,7 @@ class FakePlc:
 print (FakePlc().read("Temperature"))  # 25.0
 
 
-"""
+
 
 
 
