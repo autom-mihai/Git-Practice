@@ -107,8 +107,8 @@ def min_max(values: list[float]) -> tuple[float, float]:
 low, high, media = min_max([21.5, 64.3, 22.0])
 print(f"low = {low}, high = {high}, media = {media}")
 
-"""
 
+"""
 import time                          # standard library
 from datetime import datetime
 from Checks import check_limits      # your own file checks.py
@@ -117,3 +117,7 @@ print(datetime.now())
 time.sleep(1)                        # wait 1 second
 print(check_limits(42))             # True
 print(check_limits(150))            # False
+
+
+
+
