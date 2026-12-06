@@ -168,7 +168,7 @@ with open("notes.txt") as f:
 
 
 
-"""
+
 import csv
 
 # write
@@ -185,5 +185,15 @@ with open("log.csv", newline="") as f:
 
 
 
+"""
 
+import json
+
+config = {"url": "opc.tcp://192.168.0.1:4840", "limits": {"Temperature": [0, 60]}}
+with open("config.json", "w") as f:
+    json.dump(config, f, indent=2)
+
+with open("config.json") as f:
+    config = json.load(f)              # back to a dict
+print(config["limits"]["Temperature"])  # [0, 60]
 
