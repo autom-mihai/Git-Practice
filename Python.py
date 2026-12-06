@@ -87,7 +87,8 @@ too_hot = [t for t in temps if t > 60]        # [64.3, 70.1]
 in_kelvin = [t + 273.15 for t in temps]
 status = {tag: False for tag in ["P101", "P102"]}  # dict comprehension
 print(status)
-"""
+
+
 
 def scale(raw: int, low: float, high: float) -> float:
     #Convert a raw analog value 0..27648 to engineering units.
@@ -95,3 +96,18 @@ def scale(raw: int, low: float, high: float) -> float:
 
 pressure = scale(13824, 0.0, 6.0)   # 3.0
 print(f"Pressure: {pressure} bar")
+
+
+
+
+def min_max(values: list[float]) -> tuple[float, float]:
+    media=sum(values) / len(values)
+    return min(values), max(values), media
+
+low, high, media = min_max([21.5, 64.3, 22.0])
+print(f"low = {low}, high = {high}, media = {media}")
+
+"""
+
+
+
