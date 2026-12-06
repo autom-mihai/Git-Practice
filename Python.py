@@ -120,11 +120,70 @@ print(check_limits(150))            # False
 
 
 
-"""
+
 
 def main():
     print("running")
 
 if __name__ == "__main__":
     main()
+
+
     
+
+
+
+try:
+    value = float("abc")              # this raises ValueError
+except ValueError as err:             # catch the SPECIFIC error
+    print(f"Bad value: {err}")
+finally:
+    print("always runs, error or not")
+
+    
+
+
+
+
+def scale(raw: int) -> float:
+    if not 0 <= raw <= 27648:
+        raise ValueError(f"raw value out of range: {raw}")
+    return raw / 27648 * 6.0
+
+print(scale(27648))   # 3.0
+
+
+
+
+with open("notes.txt", "w") as f:     # "w" write, "r" read, "a" append
+    f.write("first line\n")
+# here the file is already closed
+
+with open("notes.txt") as f:
+    for line in f:
+        print(line.strip())
+
+
+
+
+
+
+"""
+import csv
+
+# write
+with open("log.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["time", "temperature"])
+    writer.writerow(["10:00:00", 23.5])
+
+# read, each row as a dict by column name
+with open("log.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        temp = float(row["temperature"])   # CSV values are always text -> convert
+        print(row["time"], temp)
+
+
+
+
+
