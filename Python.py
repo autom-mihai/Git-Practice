@@ -257,6 +257,34 @@ print(m)   # Measurement(tag='TT101', value=23.5, unit='°C')
 
 
 
+
+
+
+# FAKE PLC
+class FakePlc:
+    #Pretends to be a PLC, for unit tests.
+    def __init__(self):
+        self.values = {"Temperature": 25.0}
+
+    def read(self, tag: str) -> float:
+        return self.values[tag]
+
+    def write(self, tag: str, value) -> None:
+        self.values[tag] = value
+
+print (FakePlc().read("Temperature"))  # 25.0
+
+
 """
 
 
+
+
+# file: tests/test_scaling.py
+from Scaling import scale
+
+def test_half_range_is_half_pressure():
+    assert scale(13824, 0.0, 6.0) == 3.0
+
+def test_zero_is_low_limit():
+    assert scale(0, 0.0, 6.0) == 0.0
