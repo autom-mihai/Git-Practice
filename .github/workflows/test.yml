@@ -1,0 +1,23 @@
+name: Rulare Teste Automate
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarca codul
+        uses: actions/checkout@v4
+
+      - name: Instaleaza Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instaleaza librariile
+        run: |
+          pip install -r requirements.txt
+
+      - name: Ruleaza pytest
+        run: |
+          pytest
