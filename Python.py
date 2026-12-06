@@ -1,4 +1,4 @@
-
+"""
 name = "Mihai"
 print(f"Hello, {name}! Python works.")
 
@@ -288,3 +288,23 @@ def test_half_range_is_half_pressure():
 
 def test_zero_is_low_limit():
     assert scale(0, 0.0, 6.0) == 0.0
+
+
+"""
+
+
+import pytest
+from Checks import check_limits
+
+LIMITS = {"Temperature": (0.0, 60.0)}
+
+@pytest.mark.parametrize("temp, expected", [
+    (25.0, []),
+    (60.0, []),               # exactly on the limit is OK
+    (60.1, ["Temperature"]),
+    (-1.0, ["Temperature"]),
+])
+def test_check_limits(temp, expected):
+    assert check_limits({"Temperature": temp}, LIMITS) == expected
+    print(f"Tested temp={temp}, expected={expected}")   
+
