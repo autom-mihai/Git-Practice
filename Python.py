@@ -108,7 +108,7 @@ low, high, media = min_max([21.5, 64.3, 22.0])
 print(f"low = {low}, high = {high}, media = {media}")
 
 
-"""
+
 import time                          # standard library
 from datetime import datetime
 from Checks import check_limits      # your own file checks.py
@@ -120,4 +120,11 @@ print(check_limits(150))            # False
 
 
 
+"""
 
+def main():
+    print("running")
+
+if __name__ == "__main__":
+    main()
+    
