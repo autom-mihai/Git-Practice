@@ -185,7 +185,7 @@ with open("log.csv", newline="") as f:
 
 
 
-"""
+
 
 import json
 
@@ -196,4 +196,67 @@ with open("config.json", "w") as f:
 with open("config.json") as f:
     config = json.load(f)              # back to a dict
 print(config["limits"]["Temperature"])  # [0, 60]
+
+
+
+
+
+#How a class works: attributes = data, methods = behaviour
+class Motor:
+    def __init__(self, name: str, max_speed: float):
+        self.name = name              # attributes = the object's own data
+        self.max_speed = max_speed
+        self.running = False
+
+    def start(self) -> None:          # methods = behaviour
+        self.running = True
+
+    def stop(self) -> None:
+        self.running = False
+
+    def __repr__(self) -> str:        # how it looks when printed
+        return f"Motor({self.name}, running={self.running})"
+
+
+p101 = Motor("P101", 1500)            # two objects, like two instance DBs
+p102 = Motor("P102", 3000)
+p101.start()
+print(p101, p102)                     # Motor(P101, running=True) Motor(P102, running=False)
+
+
+
+
+
+#inheritance: a subclass inherits attributes and methods from the parent class
+
+class VfdMotor(Motor):                # a Motor with a speed setpoint
+    def set_speed(self, speed: float) -> None:
+        self.speed = min(speed, self.max_speed)
+
+p101 = VfdMotor("P101", 1500)
+p101.set_speed(2000)
+
+print(p101.name, p101.speed)          # P101 1500  (speed limited to max_speed)
+
+
+
+
+
+#Data Classes: a simple way to define a class with attributes and default values
+from dataclasses import dataclass
+
+@dataclass
+class Measurement:
+    tag: str
+    value: float
+    unit: str = "°C"
+
+m = Measurement("TT101", 23.5)
+print(m)   # Measurement(tag='TT101', value=23.5, unit='°C')
+
+
+
+
+"""
+
 
